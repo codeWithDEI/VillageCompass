@@ -1,0 +1,376 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#153f37"><meta name="referrer" content="no-referrer">
+<meta name="description" content="Interaktive Vorschau auf eine Bürgerbeteiligung in Rötgesbüttel mit zwölf Themen und simulierten Ergebnissen.">
+<title>RoetgesKompass · Interaktive Vorschau</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMSIgZmlsbD0iIzE3NGM0MSIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMjAiIHI9IjEzIiBzdHJva2U9IiM4OGFjOTgiIHN0cm9rZS13aWR0aD0iLjgiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJtMjcuNSA4LTQgMTYtMTEgOCA0LTE2eiIgZmlsbD0iI2VhYzQ3ZiIvPjxwYXRoIGQ9Im0yNy41IDgtMTEgOCA3IDhaIiBmaWxsPSIjZmFmNmU3Ii8+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMS44IiBmaWxsPSIjMTc0YzQxIi8+PC9zdmc+Cg=="><style>:root {
+  color-scheme: light;
+  --ink: #1d312c;
+  --green: #164b40;
+  --dark: #163f37;
+  --paper: #f7f8f4;
+  --line: #d7dfd7;
+  --muted: #51645c;
+  --gold: #f1cf91;
+  --serif: Georgia, 'Times New Roman', serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; padding-block: 2rem 3.75rem; }
+a { color: var(--green); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select, textarea { font: inherit; }
+button, select, summary { cursor: pointer; }
+button { color: inherit; }
+button, a, input, select, textarea, summary { touch-action: manipulation; }
+:focus-visible { outline: 3px solid #b96c18; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.wrap { width: min(72rem, calc(100% - 5rem)); margin-inline: auto; }
+.icon { width: 1.13em; height: 1.13em; flex: none; }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: absolute; top: .5rem; left: .5rem; z-index: 4; background: white; padding: .5rem; }
+.topbar { background: #fff; border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 4.65rem; display: flex; gap: 2rem; align-items: center; }
+.brand { display: inline-flex; align-items: center; font-weight: 750; font-size: 1.32rem; letter-spacing: -.055em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand img { margin-right: .55rem; }
+.brand span { font-weight: 450; color: var(--green); }
+nav { margin-left: auto; display: flex; gap: 1.8rem; align-self: stretch; }
+nav a { display: inline-flex; align-items: center; text-decoration: none; color: var(--muted); font-weight: 550; font-size: .95rem; border-bottom: 3px solid transparent; padding-top: 3px; }
+nav a[aria-current], nav a:hover { color: var(--green); border-bottom-color: var(--green); }
+.btn, .pick, .hero-link { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; font-weight: 620; text-decoration: none; }
+.btn { border: 1px solid transparent; border-radius: .55rem; padding: .55rem 1rem; text-align: center; }
+.btn.primary { background: var(--green); color: white; }
+.btn.primary:hover { background: #0c362d; }
+.btn.outline { background: white; color: var(--green); border-color: #b6c8bc; }
+.btn.outline:hover { background: #eef4ed; }
+.btn.compact { font-size: .9rem; }
+.hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(12rem, 1fr); align-items: center; gap: 2rem; padding: clamp(2rem,4vw,3rem) clamp(2rem,5vw,4rem); border-radius: 1.2rem; color: #fff; background: radial-gradient(ellipse at 87% 45%, #275e4c, transparent 55%), var(--dark); }
+.hero-copy { z-index: 1; }
+.phase { display: inline-flex; gap: .5rem; align-items: center; background: #ffffff10; border: 1px solid #ffffff36; color: #f1f5e8; font-size: .86rem; padding: .2rem .72rem; border-radius: 2rem; font-weight: 550; }
+.phase i { width: .48rem; height: .48rem; border-radius: 50%; background: #d1d2bc; }
+.phase i.live { background: #b8db9c; }
+h1, h2, h3, p { margin: 0; }
+.hero h1, .page-head h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.045em; }
+.hero h1 { font-size: clamp(3rem,5.5vw,4.75rem); line-height: .99; margin-block: 1rem .85rem; }
+.hero h1 em { font-weight: inherit; color: var(--gold); }
+.hero-copy > p { max-width: 33rem; color: #e2ebe3; }
+.actions, .mod-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.hero .actions { margin-top: 1.45rem; }
+.btn.light { color: #243f31; background: #fcf7e9; }
+.btn.light:hover { background: #ffe2aa; }
+.hero-link { color: #f8f7ed; padding-inline: .35rem; }
+.hero-link:hover { text-decoration: underline; }
+.dial-scene { display: grid; place-items: center; position: relative; align-self: stretch; }
+.dial-scene::before, .dial-scene::after { content: ''; pointer-events: none; position: absolute; inset: -80% -160% -80% -18%; z-index: -1; opacity: .42; transform: rotate(-17deg); background: repeating-radial-gradient(ellipse at 77% 48%, transparent 0 1.2rem, #8cae8c35 1.23rem 1.29rem, transparent 1.33rem 2rem); }
+.dial-scene::after { inset: -35% -70% -95% 40%; transform: rotate(26deg); opacity: .55; }
+.dial { position: relative; width: clamp(12rem,21vw,16rem); aspect-ratio: 1; border-radius: 50%; border: 1px solid #d5cea955; box-shadow: 0 0 0 .45rem #d5cea90b, 0 0 0 .5rem #d5cea935; background: radial-gradient(circle, #204f40 60%, transparent 61%), repeating-conic-gradient(from -.3deg, #dddbb67a 0deg .6deg, transparent .7deg 5deg); }
+.dial::before, .dial::after { content: ''; position: absolute; inset: 9% 50%; background: #d5cea952; width: 1px; }
+.dial::after { transform: rotate(90deg); }
+.ring { position: absolute; inset: 12%; border: 1px dashed #d5cea94d; border-radius: 50%; }
+.dial > span { position: absolute; color: #ece0b9; font: 600 .8rem/1 var(--serif); text-align: center; z-index: 1; background: #225242; padding: .15rem; }
+.north, .south { left: 50%; transform: translateX(-50%); }
+.north { top: 8%; } .south { bottom: 8%; }
+.east, .west { top: 50%; transform: translateY(-50%); }
+.east { right: 7%; } .west { left: 7%; }
+.needle { position: absolute; inset: 8% 36%; transform: rotate(35deg); z-index: 1; }
+.needle i, .needle b { position: absolute; inset: 0; clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); background: conic-gradient(from 0deg, #f8e6b9 0deg 90deg, #93ab91 90deg 180deg, #bfd1b5 180deg 270deg, #d6ae6e 270deg); }
+.hub { position: absolute; top: 50%; left: 50%; width: .7rem; height: .7rem; transform: translate(-50%,-50%); border-radius: 50%; background: #234537; border: 2px solid #e6d5aa; z-index: 2; }
+.catalog { margin-top: 2.5rem; }
+.section-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.section-head p, .panel > p, .page-head p, .hint, .record > p, .empty p { color: var(--muted); }
+h2 { font-size: clamp(1.7rem,3vw,2.25rem); line-height: 1.2; margin-bottom: .35rem; }
+h3 { font-family: var(--serif); font-size: 1.5rem; line-height: 1.22; letter-spacing: -.025em; font-weight: 550; overflow-wrap: anywhere; }
+.period { display: inline-flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .9rem; }
+.filters { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; margin-block: 1.4rem; }
+.filters label { display: block; }
+.filters .search { flex: 1 1 13rem; position: relative; }
+.search .icon { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.search input { padding-left: 2.65rem; }
+input, select, textarea { width: 100%; background: white; color: var(--ink); border: 1px solid #b7c5bc; border-radius: .5rem; padding: .65rem .82rem; min-height: 2.8rem; line-height: 1.35; }
+input::placeholder, textarea::placeholder { color: #68756e; }
+select { appearance: none; padding-right: 2.4rem; background-image: linear-gradient(45deg, transparent 50%,var(--muted) 50%), linear-gradient(135deg,var(--muted) 50%, transparent 50%); background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+textarea { resize: vertical; }
+.grid, .admin-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.actions + .grid { margin-top: 1.5rem; }
+.card, .panel, .empty { background: #fff; border: 1px solid var(--line); border-radius: .85rem; padding: 1.4rem 1.55rem; }
+.card { display: flex; flex-direction: column; align-items: stretch; scroll-margin-top: 1rem; }
+.card:target { outline: 2px solid #a87c41; }
+.card.chosen { border-color: #79a28a; }
+.card-meta { display: flex; align-items: center; gap: .6rem; justify-content: space-between; margin-bottom: .85rem; flex-wrap: wrap; }
+.category { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .6rem; border-radius: .38rem; font-size: .85rem; font-weight: 600; }
+.category.blue { color: #245366; background: #e4eff3; } .category.green { color: #335c43; background: #e7efe4; }
+.category.ochre { color: #775422; background: #f7eedc; } .category.purple { color: #614d75; background: #f0eaf4; }
+small { color: var(--muted); font-family: inherit; font-size: .84rem; }
+.card > p { margin-block: .6rem 1.2rem; color: var(--muted); }
+.description { overflow-wrap: anywhere; white-space: pre-line; }
+.card-foot { margin-top: auto; border-top: 1px solid #e5e9e3; padding-top: .35rem; }
+.pick { background: none; border: 0; color: var(--green); padding: .35rem 0; font-size: .93rem; }
+.pick:hover { text-decoration: underline; }
+.page-head { margin: 1rem 0 1.6rem; }
+.page-head h1 { font-size: clamp(2.4rem,5vw,3.8rem); line-height: 1.1; margin-bottom: .5rem; }
+.narrow { max-width: 38rem; margin-inline: auto; }
+.panel h2, .empty h2 { font-size: 1.65rem; }
+.panel + .panel, .admin-grid + .panel, .panel + .hint, .empty, .hint, .narrow > p, .summary { margin-block: 1rem; }
+.stack, .stack label, .merge label { display: grid; gap: .35rem; }
+.stack { gap: 1rem; }
+.panel > .stack, .panel > table { margin-top: 1rem; }
+.stack label, .merge label { color: var(--ink); font-weight: 600; }
+.stack label input, .stack label select, .stack label textarea { font-weight: 400; }
+.stack .btn { justify-self: start; }
+.hint { font-size: .95rem; }
+.stack .hint { margin: 0; }
+.notice, .alert { padding: .85rem 1rem; border-radius: .5rem; margin-bottom: 1.2rem; }
+.notice { display: flex; align-items: center; gap: .6rem; background: #e6f0df; color: #264b37; }
+.alert { color: #783126; background: #ffebe4; }
+details summary { padding: .55rem 0; overflow-wrap: anywhere; }
+details summary span { display: block; font-size: .9rem; color: var(--muted); }
+.record { padding-block: .5rem; border-top: 1px solid var(--line); }
+.record p { margin-bottom: .8rem; }
+.merge { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; margin-top: 1rem; }
+.merge label { flex: 1; min-width: 10rem; }
+.access-list { margin: 0; padding: 0; list-style: none; }
+.access-list li, .foot { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.access-list li { border-top: 1px solid var(--line); padding-block: .75rem; flex-wrap: wrap; }
+.access-list strong, .access-list small { display: block; overflow-wrap: anywhere; }
+.code { letter-spacing: .07em; font-family: monospace; }
+.cloud { display: flex; flex-wrap: wrap; align-items: baseline; gap: .65rem 1.1rem; padding-block: 1rem; }
+.cloud a { font-family: var(--serif); overflow-wrap: anywhere; }
+.weight-1 { font-size: 1rem; } .weight-2 { font-size: 1.3rem; } .weight-3 { font-size: 1.6rem; } .weight-4 { font-size: 2rem; }
+table { width: 100%; text-align: left; border-collapse: collapse; }
+th, td { padding: .55rem .3rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.foot { padding-block: 1.45rem; flex-wrap: wrap; }
+
+@media (max-width: 48rem) {
+  .wrap { width: calc(100% - 2.25rem); }
+  .header-inner { flex-wrap: wrap; gap: .35rem 1rem; padding-top: .7rem; }
+  .header-inner > .btn, .header-inner > form { margin-left: auto; }
+  nav { order: 3; width: 100%; gap: 1.45rem; margin: 0; }
+  nav a { min-height: 2.75rem; }
+  main { padding-top: 1.15rem; }
+  .hero { padding: 1.75rem; grid-template-columns: minmax(0,1fr) 8rem; gap: 1rem; }
+  .dial { width: 8rem; }
+  .section-head { flex-wrap: wrap; }
+  .grid, .admin-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 35rem) {
+  .wrap { width: calc(100% - 1.75rem); }
+  .header-inner { gap: .25rem; }
+  .brand { font-size: 1.15rem; }
+  .brand img { width: 1.7rem; height: 1.7rem; margin-right: .35rem; }
+  .btn.compact { padding-inline: .6rem; }
+  .hero { display: block; padding: 1.5rem 1.2rem; }
+  .dial-scene { position: absolute; inset: -.5rem -2rem auto auto; width: 8rem; height: 8rem; opacity: .22; z-index: -1; }
+  .hero h1 { font-size: clamp(2.55rem,10vw,3.5rem); }
+  .hero .actions { gap: .35rem .65rem; }
+  .filters .search { flex-basis: 100%; }
+  .filters > label:not(.search) { flex: 1; min-width: 0; }
+  .card, .panel, .empty { padding: 1.15rem; }
+  .catalog { margin-top: 1.75rem; }
+  .period { font-size: .85rem; }
+}
+
+.toast{position:sticky;bottom:1rem;width:fit-content;max-width:100%;margin:1rem auto 0;border:1px solid #90ab91;box-shadow:0 3px 14px #0001}.page-head h1:focus,.hero h1:focus{outline:none}.access-list li button{margin-left:auto}.summary{color:var(--muted)}</style></head><body>
+<a class="skip" href="#inhalt">Zum Inhalt</a><header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="#themen" aria-label="RoetgesKompass – Startseite"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMSIgZmlsbD0iIzE3NGM0MSIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMjAiIHI9IjEzIiBzdHJva2U9IiM4OGFjOTgiIHN0cm9rZS13aWR0aD0iLjgiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJtMjcuNSA4LTQgMTYtMTEgOCA0LTE2eiIgZmlsbD0iI2VhYzQ3ZiIvPjxwYXRoIGQ9Im0yNy41IDgtMTEgOCA3IDhaIiBmaWxsPSIjZmFmNmU3Ii8+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMS44IiBmaWxsPSIjMTc0YzQxIi8+PC9zdmc+Cg==" alt="" width="34" height="34">Roetges<span>Kompass</span></a>
+<nav aria-label="Hauptnavigation"><a data-nav="themen" href="#themen">Themen</a><a data-nav="stimmungsbild" href="#stimmungsbild">Stimmungsbild</a></nav>
+<a data-nav="auswahl" href="#auswahl" class="btn outline compact"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 14h6"/></svg> Meine Auswahl <span id="counter">0/5</span></a></div></header>
+<main class="wrap" id="inhalt"><noscript><p class="notice">Aktiviere JavaScript, um die Filter und die Demo-Auswahl auszuprobieren.</p></noscript>
+<section data-view="themen"><div class="hero"><div class="hero-copy"><span class="phase">Interaktive Vorschau</span><h1 tabindex="-1">Was bewegt<br><em>Rötgesbüttel?</em></h1>
+<p>Welche Wünsche hast du für unseren Ort? Probiere aus, wie du eine Idee einbringst und bis zu fünf Themen auswählst.</p>
+<div class="actions"><a class="btn light" href="#idee"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Idee ausprobieren</a><a class="hero-link" href="#stimmungsbild"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 14h6"/></svg> Stimmungsbild ansehen</a></div></div>
+<div class="dial-scene" aria-hidden="true"><div class="dial"><i class="ring"></i><span class="north">N</span><span class="east">O</span><span class="south">S</span><span class="west">W</span><div class="needle"><i></i></div><i class="hub"></i></div></div></div>
+<section class="catalog"><div class="section-head"><div><h2>Themen entdecken</h2><p id="topic-count">12 freigegebene Ideen aus der Proberunde</p></div></div>
+<div class="filters"><label class="search"><span class="sr">Themen durchsuchen</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="Themen durchsuchen"></label>
+<label><span class="sr">Themenbereich</span><select id="category"><option value="">Alle Themenbereiche</option><option>Wege &amp; Verkehr</option><option>Miteinander</option><option>Natur &amp; Umwelt</option><option>Freizeit &amp; Kultur</option></select></label></div>
+<div class="grid" id="themenliste"><article id="thema-17" class="card" data-category="Freizeit &amp; Kultur" tabindex="-1">
+  <div class="card-meta"><span class="category purple"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Freizeit &amp; Kultur</span><small>Beispielidee</small></div>
+  <h3>Zusammen in einer Nestschaukel schaukeln</h3><p class="description">Eine breite Schaukel, auf der zwei Kinder nebeneinander liegen oder sitzen können.</p><div class="card-foot"><button type="button" class="pick" aria-pressed="false">+ Thema auswählen</button></div></article><article id="thema-16" class="card" data-category="Freizeit &amp; Kultur" tabindex="-1">
+  <div class="card-meta"><span class="category purple"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Freizeit &amp; Kultur</span><small>Beispielidee</small></div>
+  <h3>Mit Wasser und Sand auf dem Spielplatz matschen</h3><p class="description">Eine kleine Wasserpumpe am Sandkasten, damit Kinder Wasserläufe graben und mit nassem Sand bauen können.</p><div class="card-foot"><button type="button" class="pick" aria-pressed="false">+ Thema auswählen</button></div></article><article id="thema-15" class="card" data-category="Freizeit &amp; Kultur" tabindex="-1">
+  <div class="card-meta"><span class="category purple"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Freizeit &amp; Kultur</span><small>Thema aus der Ratsberatung</small></div>
+  <h3>Am Ostfeld und Südfeld sicher spielen</h3><p class="description">Am Spielplatz Ostfeld soll der Zaun in Richtung B4 verlängert werden. Am Südfeld schlägt W.i.R. Schwellen auf der Straße „Zum Sportplatz“ vor, damit Autos am Ausgang langsamer fahren.
+
+Rat am 14.12.2026 · TOP 18 · Rötg/2026/0026</p><div class="card-foot"><button type="button" class="pick" aria-pressed="false">+ Thema auswählen</button></div></article><article id="thema-14" class="card" data-category="Wege &amp; Verkehr" tabindex="-1">
+  <div class="card-meta"><span class="category blue"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M8 6h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/></svg>Wege &amp; Verkehr</span><small>Thema aus der Ratsberatung</small></div>
+  <h3>Die Beleuchtung an der B4 überprüfen</h3><p class="description">W.i.R. beantragt einen Ortstermin zu dunklen Stellen, unter anderem an der Ampel am Akazienweg. Dabei soll geklärt werden, wo Laternen versetzt oder ergänzt werden sollten.
+
+Rat am 14.12.2026 · TOP 17 · Rötg/2026/0025</p><div class="card-foot"><button type="button" class="pick" aria-pressed="false">+ Thema auswählen</button></div></article><article id="thema-12" class="card" data-category="Miteinander" tabindex="-1">
+  <div class="card-meta"><span class="category ochre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-14a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg>Miteinander</span><small>Thema aus der Ratsberatung</small></div>
+  <h3>Ein überdachter Treffpunkt am Sportgelände</h3><p class="description">Ein Pavillon mit Sitzplätzen soll zwischen Tennisanlage und Spielplatz einen geschützten Treffpunkt bieten. Er ist Teil derselben Vorlage wie die Boulebahn und die Trainingsgeräte.
+
+Rat am 14.12.2026 · TOP 15 · Rötg/2026/0015</p><div class="card-foot"><button type="button" class="pick" aria-pressed="false">+ Thema auswählen</button></div></article><article id="thema-11" class="card" data-category="Freizeit &amp; Kultur" tabindex="-1">
+  <div class="card-meta"><span class="category purple"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Freizeit &amp; Kultur</span><small>Thema aus der Ratsberatung</small></div>
+  <h3>Die Boulebahn am Sportgelände erneuern</h3><p class="description">Für das Boulespiel soll die Bahn am Sportgelände neu aufgebaut werden. Sie gehört zusammen mit den Trainingsgeräten und dem Pavillon zu einem Fördervorhaben.
+
+Rat am 14.12.2026 · TOP 15 · Rötg/2026/0015</p><div class="card-foot"><button type="button" class="pick" aria-pressed="false">+ Thema auswählen</button></div></article><article id="thema-9" class="card" data-category="Freizeit &amp; Kultur" tabindex="-1">
+  <div class="card-meta"><span class="category purple"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Freizeit &amp; Kultur</span><small>Thema aus der Ratsberatung</small></div>
+  <h3>Den Fußballrasen automatisch bewässern</h3><p class="description">Der VfL möchte den Sportplatz mit versenkbaren Regnern bewässern und beantragt dafür einen einmaligen Zuschuss der Gemeinde.
+
+Rat am 14.12.2026 · TOP 13 · Rötg/2026/0012</p><div class="card-foot"><button type="button" class="pick" aria-pressed="false">+ Thema auswählen</button></div></article><article id="thema-5" class="card" data-category="Freizeit &amp; Kultur" tabindex="-1">
+  <div class="card-meta"><span class="category purple"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Freizeit &amp; Kultur</span><small>Thema aus der Ratsberatung</small></div>
+  <h3>Calisthenics-Anlage für Training im Freien</h3><p class="description">Zwischen Tennisanlage und Spielplatz sind Geräte für Übungen mit dem eigenen Körpergewicht vorgeschlagen. Die Ratsvorlage behandelt Trainingsgeräte, Boulebahn und Pavillon gemeinsam.
+
+Rat am 14.12.2026 · TOP 15 · Rötg/2026/0015</p><div class="card-foot"><button type="button" class="pick" aria-pressed="false">+ Thema auswählen</button></div></article><article id="thema-4" class="card" data-category="Freizeit &amp; Kultur" tabindex="-1">
+  <div class="card-meta"><span class="category purple"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Freizeit &amp; Kultur</span><small>Beispielidee</small></div>
+  <h3>Offener Spieleabend im Dorf</h3><p class="description">Ein regelmäßiger Treff, bei dem Jung und Alt ihre liebsten Brett- und Kartenspiele mitbringen können.</p><div class="card-foot"><button type="button" class="pick" aria-pressed="false">+ Thema auswählen</button></div></article><article id="thema-3" class="card" data-category="Natur &amp; Umwelt" tabindex="-1">
+  <div class="card-meta"><span class="category green"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c2-7 7-11 13-14M5 16C1 7 9 3 20 3c0 11-5 18-15 13Z"/></svg>Natur &amp; Umwelt</span><small>Beispielidee</small></div>
+  <h3>Eine Blühwiese zum Mitmachen</h3><p class="description">Eine kleine Fläche mit heimischen Pflanzen anlegen und gemeinsam mit interessierten Menschen aus dem Dorf pflegen.</p><div class="card-foot"><button type="button" class="pick" aria-pressed="false">+ Thema auswählen</button></div></article><article id="thema-2" class="card" data-category="Wege &amp; Verkehr" tabindex="-1">
+  <div class="card-meta"><span class="category blue"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M8 6h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/></svg>Wege &amp; Verkehr</span><small>Beispielidee</small></div>
+  <h3>Sichere Radwege zur Schule</h3><p class="description">Gemeinsam mit Kindern sammeln, an welchen Stellen sie sich auf dem Schulweg mit dem Rad unsicher fühlen.</p><div class="card-foot"><button type="button" class="pick" aria-pressed="false">+ Thema auswählen</button></div></article><article id="thema-1" class="card" data-category="Miteinander" tabindex="-1">
+  <div class="card-meta"><span class="category ochre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-14a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg>Miteinander</span><small>Beispielidee</small></div>
+  <h3>Mehr Sitzbänke auf Spazierwegen</h3><p class="description">Eine Bank auf halber Strecke würde älteren Menschen und Familien eine Pause ermöglichen. Wo wäre ein guter Platz?</p><div class="card-foot"><button type="button" class="pick" aria-pressed="false">+ Thema auswählen</button></div></article></div><p id="empty-search" class="empty" hidden>Keine passenden Themen gefunden.</p></section></section>
+<section data-view="stimmungsbild" hidden><div class="page-head"><h1 tabindex="-1">Stimmungsbild</h1><p>Diese Vorschau zeigt 100 simulierte Abstimmungen. Wähle eine Altersgruppe, um zu sehen, wie sich die Beispielergebnisse unterscheiden.</p></div>
+<div class="filters"><label>Altersgruppe <select id="age"><option value="">Alle Altersgruppen</option><option value="0–5">0–5 Jahre</option><option value="6–11">6–11 Jahre</option><option value="12–17">12–17 Jahre</option><option value="18–29">18–29 Jahre</option><option value="30–49">30–49 Jahre</option><option value="50–64">50–64 Jahre</option><option value="65+">65+ Jahre</option></select></label></div>
+<div data-result="" >
+  <p class="summary"><strong>100 simulierte Teilnahmen</strong> · Alle Altersgruppen</p>
+  <section class="panel"><h2>Themenwolke</h2><div class="cloud"><a href="#thema-2" class="weight-4">Sichere Radwege zur Schule</a><a href="#thema-4" class="weight-4">Offener Spieleabend im Dorf</a><a href="#thema-14" class="weight-3">Die Beleuchtung an der B4 überprüfen</a><a href="#thema-12" class="weight-3">Ein überdachter Treffpunkt am Sportgelände</a><a href="#thema-15" class="weight-3">Am Ostfeld und Südfeld sicher spielen</a><a href="#thema-3" class="weight-3">Eine Blühwiese zum Mitmachen</a><a href="#thema-17" class="weight-3">Zusammen in einer Nestschaukel schaukeln</a><a href="#thema-5" class="weight-3">Calisthenics-Anlage für Training im Freien</a><a href="#thema-16" class="weight-2">Mit Wasser und Sand auf dem Spielplatz matschen</a><a href="#thema-1" class="weight-2">Mehr Sitzbänke auf Spazierwegen</a><a href="#thema-9" class="weight-2">Den Fußballrasen automatisch bewässern</a><a href="#thema-11" class="weight-2">Die Boulebahn am Sportgelände erneuern</a></div></section>
+  <section class="panel"><h2>Rangliste</h2><table><thead><tr><th>Thema</th><th>Personen</th><th>Anteil</th></tr></thead><tbody><tr><td><a href="#thema-2">Sichere Radwege zur Schule</a></td><td>25</td><td>25 %</td></tr><tr><td><a href="#thema-4">Offener Spieleabend im Dorf</a></td><td>20</td><td>20 %</td></tr><tr><td><a href="#thema-14">Die Beleuchtung an der B4 überprüfen</a></td><td>18</td><td>18 %</td></tr><tr><td><a href="#thema-12">Ein überdachter Treffpunkt am Sportgelände</a></td><td>18</td><td>18 %</td></tr><tr><td><a href="#thema-15">Am Ostfeld und Südfeld sicher spielen</a></td><td>17</td><td>17 %</td></tr><tr><td><a href="#thema-3">Eine Blühwiese zum Mitmachen</a></td><td>16</td><td>16 %</td></tr><tr><td><a href="#thema-17">Zusammen in einer Nestschaukel schaukeln</a></td><td>16</td><td>16 %</td></tr><tr><td><a href="#thema-5">Calisthenics-Anlage für Training im Freien</a></td><td>15</td><td>15 %</td></tr><tr><td><a href="#thema-16">Mit Wasser und Sand auf dem Spielplatz matschen</a></td><td>12</td><td>12 %</td></tr><tr><td><a href="#thema-1">Mehr Sitzbänke auf Spazierwegen</a></td><td>10</td><td>10 %</td></tr><tr><td><a href="#thema-9">Den Fußballrasen automatisch bewässern</a></td><td>8</td><td>8 %</td></tr><tr><td><a href="#thema-11">Die Boulebahn am Sportgelände erneuern</a></td><td>7</td><td>7 %</td></tr></tbody></table></section></div><div data-result="0–5" hidden>
+  <p class="summary"><strong>15 simulierte Teilnahmen</strong> · 0–5 Jahre</p>
+  <section class="panel"><h2>Themenwolke</h2><div class="cloud"><a href="#thema-16" class="weight-4">Mit Wasser und Sand auf dem Spielplatz matschen</a><a href="#thema-17" class="weight-4">Zusammen in einer Nestschaukel schaukeln</a><a href="#thema-15" class="weight-2">Am Ostfeld und Südfeld sicher spielen</a><a href="#thema-3" class="weight-2">Eine Blühwiese zum Mitmachen</a></div></section>
+  <section class="panel"><h2>Rangliste</h2><table><thead><tr><th>Thema</th><th>Personen</th><th>Anteil</th></tr></thead><tbody><tr><td><a href="#thema-16">Mit Wasser und Sand auf dem Spielplatz matschen</a></td><td>8</td><td>53 %</td></tr><tr><td><a href="#thema-17">Zusammen in einer Nestschaukel schaukeln</a></td><td>8</td><td>53 %</td></tr><tr><td><a href="#thema-15">Am Ostfeld und Südfeld sicher spielen</a></td><td>4</td><td>27 %</td></tr><tr><td><a href="#thema-3">Eine Blühwiese zum Mitmachen</a></td><td>4</td><td>27 %</td></tr><tr><td><a href="#thema-5">Calisthenics-Anlage für Training im Freien</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-9">Den Fußballrasen automatisch bewässern</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-14">Die Beleuchtung an der B4 überprüfen</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-11">Die Boulebahn am Sportgelände erneuern</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-12">Ein überdachter Treffpunkt am Sportgelände</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-1">Mehr Sitzbänke auf Spazierwegen</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-4">Offener Spieleabend im Dorf</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-2">Sichere Radwege zur Schule</a></td><td>0</td><td>0 %</td></tr></tbody></table></section></div><div data-result="6–11" hidden>
+  <p class="summary"><strong>15 simulierte Teilnahmen</strong> · 6–11 Jahre</p>
+  <section class="panel"><h2>Themenwolke</h2><div class="cloud"><a href="#thema-2" class="weight-4">Sichere Radwege zur Schule</a><a href="#thema-15" class="weight-3">Am Ostfeld und Südfeld sicher spielen</a><a href="#thema-4" class="weight-3">Offener Spieleabend im Dorf</a><a href="#thema-17" class="weight-2">Zusammen in einer Nestschaukel schaukeln</a><a href="#thema-3" class="weight-2">Eine Blühwiese zum Mitmachen</a><a href="#thema-9" class="weight-1">Den Fußballrasen automatisch bewässern</a><a href="#thema-16" class="weight-1">Mit Wasser und Sand auf dem Spielplatz matschen</a></div></section>
+  <section class="panel"><h2>Rangliste</h2><table><thead><tr><th>Thema</th><th>Personen</th><th>Anteil</th></tr></thead><tbody><tr><td><a href="#thema-2">Sichere Radwege zur Schule</a></td><td>8</td><td>53 %</td></tr><tr><td><a href="#thema-15">Am Ostfeld und Südfeld sicher spielen</a></td><td>5</td><td>33 %</td></tr><tr><td><a href="#thema-4">Offener Spieleabend im Dorf</a></td><td>5</td><td>33 %</td></tr><tr><td><a href="#thema-17">Zusammen in einer Nestschaukel schaukeln</a></td><td>4</td><td>27 %</td></tr><tr><td><a href="#thema-3">Eine Blühwiese zum Mitmachen</a></td><td>3</td><td>20 %</td></tr><tr><td><a href="#thema-9">Den Fußballrasen automatisch bewässern</a></td><td>2</td><td>13 %</td></tr><tr><td><a href="#thema-16">Mit Wasser und Sand auf dem Spielplatz matschen</a></td><td>2</td><td>13 %</td></tr><tr><td><a href="#thema-5">Calisthenics-Anlage für Training im Freien</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-14">Die Beleuchtung an der B4 überprüfen</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-11">Die Boulebahn am Sportgelände erneuern</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-12">Ein überdachter Treffpunkt am Sportgelände</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-1">Mehr Sitzbänke auf Spazierwegen</a></td><td>0</td><td>0 %</td></tr></tbody></table></section></div><div data-result="12–17" hidden>
+  <p class="summary"><strong>14 simulierte Teilnahmen</strong> · 12–17 Jahre</p>
+  <section class="panel"><h2>Themenwolke</h2><div class="cloud"><a href="#thema-5" class="weight-4">Calisthenics-Anlage für Training im Freien</a><a href="#thema-2" class="weight-4">Sichere Radwege zur Schule</a><a href="#thema-12" class="weight-3">Ein überdachter Treffpunkt am Sportgelände</a><a href="#thema-4" class="weight-3">Offener Spieleabend im Dorf</a><a href="#thema-14" class="weight-2">Die Beleuchtung an der B4 überprüfen</a><a href="#thema-9" class="weight-2">Den Fußballrasen automatisch bewässern</a><a href="#thema-3" class="weight-1">Eine Blühwiese zum Mitmachen</a></div></section>
+  <section class="panel"><h2>Rangliste</h2><table><thead><tr><th>Thema</th><th>Personen</th><th>Anteil</th></tr></thead><tbody><tr><td><a href="#thema-5">Calisthenics-Anlage für Training im Freien</a></td><td>7</td><td>50 %</td></tr><tr><td><a href="#thema-2">Sichere Radwege zur Schule</a></td><td>6</td><td>43 %</td></tr><tr><td><a href="#thema-12">Ein überdachter Treffpunkt am Sportgelände</a></td><td>5</td><td>36 %</td></tr><tr><td><a href="#thema-4">Offener Spieleabend im Dorf</a></td><td>5</td><td>36 %</td></tr><tr><td><a href="#thema-14">Die Beleuchtung an der B4 überprüfen</a></td><td>3</td><td>21 %</td></tr><tr><td><a href="#thema-9">Den Fußballrasen automatisch bewässern</a></td><td>2</td><td>14 %</td></tr><tr><td><a href="#thema-3">Eine Blühwiese zum Mitmachen</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-15">Am Ostfeld und Südfeld sicher spielen</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-11">Die Boulebahn am Sportgelände erneuern</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-1">Mehr Sitzbänke auf Spazierwegen</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-16">Mit Wasser und Sand auf dem Spielplatz matschen</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-17">Zusammen in einer Nestschaukel schaukeln</a></td><td>0</td><td>0 %</td></tr></tbody></table></section></div><div data-result="18–29" hidden>
+  <p class="summary"><strong>14 simulierte Teilnahmen</strong> · 18–29 Jahre</p>
+  <section class="panel"><h2>Themenwolke</h2><div class="cloud"><a href="#thema-5" class="weight-4">Calisthenics-Anlage für Training im Freien</a><a href="#thema-14" class="weight-4">Die Beleuchtung an der B4 überprüfen</a><a href="#thema-12" class="weight-4">Ein überdachter Treffpunkt am Sportgelände</a><a href="#thema-4" class="weight-4">Offener Spieleabend im Dorf</a><a href="#thema-2" class="weight-3">Sichere Radwege zur Schule</a><a href="#thema-3" class="weight-2">Eine Blühwiese zum Mitmachen</a><a href="#thema-15" class="weight-1">Am Ostfeld und Südfeld sicher spielen</a><a href="#thema-9" class="weight-1">Den Fußballrasen automatisch bewässern</a><a href="#thema-11" class="weight-1">Die Boulebahn am Sportgelände erneuern</a><a href="#thema-17" class="weight-1">Zusammen in einer Nestschaukel schaukeln</a></div></section>
+  <section class="panel"><h2>Rangliste</h2><table><thead><tr><th>Thema</th><th>Personen</th><th>Anteil</th></tr></thead><tbody><tr><td><a href="#thema-5">Calisthenics-Anlage für Training im Freien</a></td><td>5</td><td>36 %</td></tr><tr><td><a href="#thema-14">Die Beleuchtung an der B4 überprüfen</a></td><td>4</td><td>29 %</td></tr><tr><td><a href="#thema-12">Ein überdachter Treffpunkt am Sportgelände</a></td><td>4</td><td>29 %</td></tr><tr><td><a href="#thema-4">Offener Spieleabend im Dorf</a></td><td>4</td><td>29 %</td></tr><tr><td><a href="#thema-2">Sichere Radwege zur Schule</a></td><td>3</td><td>21 %</td></tr><tr><td><a href="#thema-3">Eine Blühwiese zum Mitmachen</a></td><td>2</td><td>14 %</td></tr><tr><td><a href="#thema-15">Am Ostfeld und Südfeld sicher spielen</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-9">Den Fußballrasen automatisch bewässern</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-11">Die Boulebahn am Sportgelände erneuern</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-17">Zusammen in einer Nestschaukel schaukeln</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-1">Mehr Sitzbänke auf Spazierwegen</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-16">Mit Wasser und Sand auf dem Spielplatz matschen</a></td><td>0</td><td>0 %</td></tr></tbody></table></section></div><div data-result="30–49" hidden>
+  <p class="summary"><strong>14 simulierte Teilnahmen</strong> · 30–49 Jahre</p>
+  <section class="panel"><h2>Themenwolke</h2><div class="cloud"><a href="#thema-15" class="weight-4">Am Ostfeld und Südfeld sicher spielen</a><a href="#thema-2" class="weight-4">Sichere Radwege zur Schule</a><a href="#thema-14" class="weight-3">Die Beleuchtung an der B4 überprüfen</a><a href="#thema-9" class="weight-2">Den Fußballrasen automatisch bewässern</a><a href="#thema-12" class="weight-2">Ein überdachter Treffpunkt am Sportgelände</a><a href="#thema-3" class="weight-2">Eine Blühwiese zum Mitmachen</a><a href="#thema-16" class="weight-2">Mit Wasser und Sand auf dem Spielplatz matschen</a><a href="#thema-17" class="weight-2">Zusammen in einer Nestschaukel schaukeln</a><a href="#thema-5" class="weight-1">Calisthenics-Anlage für Training im Freien</a><a href="#thema-11" class="weight-1">Die Boulebahn am Sportgelände erneuern</a><a href="#thema-1" class="weight-1">Mehr Sitzbänke auf Spazierwegen</a><a href="#thema-4" class="weight-1">Offener Spieleabend im Dorf</a></div></section>
+  <section class="panel"><h2>Rangliste</h2><table><thead><tr><th>Thema</th><th>Personen</th><th>Anteil</th></tr></thead><tbody><tr><td><a href="#thema-15">Am Ostfeld und Südfeld sicher spielen</a></td><td>5</td><td>36 %</td></tr><tr><td><a href="#thema-2">Sichere Radwege zur Schule</a></td><td>5</td><td>36 %</td></tr><tr><td><a href="#thema-14">Die Beleuchtung an der B4 überprüfen</a></td><td>3</td><td>21 %</td></tr><tr><td><a href="#thema-9">Den Fußballrasen automatisch bewässern</a></td><td>2</td><td>14 %</td></tr><tr><td><a href="#thema-12">Ein überdachter Treffpunkt am Sportgelände</a></td><td>2</td><td>14 %</td></tr><tr><td><a href="#thema-3">Eine Blühwiese zum Mitmachen</a></td><td>2</td><td>14 %</td></tr><tr><td><a href="#thema-16">Mit Wasser und Sand auf dem Spielplatz matschen</a></td><td>2</td><td>14 %</td></tr><tr><td><a href="#thema-17">Zusammen in einer Nestschaukel schaukeln</a></td><td>2</td><td>14 %</td></tr><tr><td><a href="#thema-5">Calisthenics-Anlage für Training im Freien</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-11">Die Boulebahn am Sportgelände erneuern</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-1">Mehr Sitzbänke auf Spazierwegen</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-4">Offener Spieleabend im Dorf</a></td><td>1</td><td>7 %</td></tr></tbody></table></section></div><div data-result="50–64" hidden>
+  <p class="summary"><strong>14 simulierte Teilnahmen</strong> · 50–64 Jahre</p>
+  <section class="panel"><h2>Themenwolke</h2><div class="cloud"><a href="#thema-14" class="weight-4">Die Beleuchtung an der B4 überprüfen</a><a href="#thema-12" class="weight-4">Ein überdachter Treffpunkt am Sportgelände</a><a href="#thema-4" class="weight-3">Offener Spieleabend im Dorf</a><a href="#thema-11" class="weight-2">Die Boulebahn am Sportgelände erneuern</a><a href="#thema-3" class="weight-2">Eine Blühwiese zum Mitmachen</a><a href="#thema-1" class="weight-2">Mehr Sitzbänke auf Spazierwegen</a><a href="#thema-2" class="weight-2">Sichere Radwege zur Schule</a><a href="#thema-15" class="weight-1">Am Ostfeld und Südfeld sicher spielen</a><a href="#thema-5" class="weight-1">Calisthenics-Anlage für Training im Freien</a><a href="#thema-9" class="weight-1">Den Fußballrasen automatisch bewässern</a></div></section>
+  <section class="panel"><h2>Rangliste</h2><table><thead><tr><th>Thema</th><th>Personen</th><th>Anteil</th></tr></thead><tbody><tr><td><a href="#thema-14">Die Beleuchtung an der B4 überprüfen</a></td><td>4</td><td>29 %</td></tr><tr><td><a href="#thema-12">Ein überdachter Treffpunkt am Sportgelände</a></td><td>4</td><td>29 %</td></tr><tr><td><a href="#thema-4">Offener Spieleabend im Dorf</a></td><td>3</td><td>21 %</td></tr><tr><td><a href="#thema-11">Die Boulebahn am Sportgelände erneuern</a></td><td>2</td><td>14 %</td></tr><tr><td><a href="#thema-3">Eine Blühwiese zum Mitmachen</a></td><td>2</td><td>14 %</td></tr><tr><td><a href="#thema-1">Mehr Sitzbänke auf Spazierwegen</a></td><td>2</td><td>14 %</td></tr><tr><td><a href="#thema-2">Sichere Radwege zur Schule</a></td><td>2</td><td>14 %</td></tr><tr><td><a href="#thema-15">Am Ostfeld und Südfeld sicher spielen</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-5">Calisthenics-Anlage für Training im Freien</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-9">Den Fußballrasen automatisch bewässern</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-16">Mit Wasser und Sand auf dem Spielplatz matschen</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-17">Zusammen in einer Nestschaukel schaukeln</a></td><td>0</td><td>0 %</td></tr></tbody></table></section></div><div data-result="65+" hidden>
+  <p class="summary"><strong>14 simulierte Teilnahmen</strong> · 65+ Jahre</p>
+  <section class="panel"><h2>Themenwolke</h2><div class="cloud"><a href="#thema-1" class="weight-4">Mehr Sitzbänke auf Spazierwegen</a><a href="#thema-14" class="weight-3">Die Beleuchtung an der B4 überprüfen</a><a href="#thema-11" class="weight-2">Die Boulebahn am Sportgelände erneuern</a><a href="#thema-12" class="weight-2">Ein überdachter Treffpunkt am Sportgelände</a><a href="#thema-3" class="weight-2">Eine Blühwiese zum Mitmachen</a><a href="#thema-4" class="weight-2">Offener Spieleabend im Dorf</a><a href="#thema-15" class="weight-1">Am Ostfeld und Südfeld sicher spielen</a><a href="#thema-5" class="weight-1">Calisthenics-Anlage für Training im Freien</a><a href="#thema-2" class="weight-1">Sichere Radwege zur Schule</a><a href="#thema-17" class="weight-1">Zusammen in einer Nestschaukel schaukeln</a></div></section>
+  <section class="panel"><h2>Rangliste</h2><table><thead><tr><th>Thema</th><th>Personen</th><th>Anteil</th></tr></thead><tbody><tr><td><a href="#thema-1">Mehr Sitzbänke auf Spazierwegen</a></td><td>7</td><td>50 %</td></tr><tr><td><a href="#thema-14">Die Beleuchtung an der B4 überprüfen</a></td><td>4</td><td>29 %</td></tr><tr><td><a href="#thema-11">Die Boulebahn am Sportgelände erneuern</a></td><td>3</td><td>21 %</td></tr><tr><td><a href="#thema-12">Ein überdachter Treffpunkt am Sportgelände</a></td><td>3</td><td>21 %</td></tr><tr><td><a href="#thema-3">Eine Blühwiese zum Mitmachen</a></td><td>2</td><td>14 %</td></tr><tr><td><a href="#thema-4">Offener Spieleabend im Dorf</a></td><td>2</td><td>14 %</td></tr><tr><td><a href="#thema-15">Am Ostfeld und Südfeld sicher spielen</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-5">Calisthenics-Anlage für Training im Freien</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-2">Sichere Radwege zur Schule</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-17">Zusammen in einer Nestschaukel schaukeln</a></td><td>1</td><td>7 %</td></tr><tr><td><a href="#thema-9">Den Fußballrasen automatisch bewässern</a></td><td>0</td><td>0 %</td></tr><tr><td><a href="#thema-16">Mit Wasser und Sand auf dem Spielplatz matschen</a></td><td>0</td><td>0 %</td></tr></tbody></table></section></div><p class="hint">Der Anteil bezieht sich auf alle Testpersonen der gewählten Gruppe. Jede konnte bis zu fünf Themen auswählen.</p></section>
+<section data-view="auswahl" hidden><div class="narrow"><div class="page-head"><h1 tabindex="-1">Meine Auswahl</h1><p>Hier siehst du deine bis zu fünf Themen. Deine Probeauswahl gilt für diese Browsersitzung.</p></div>
+<div class="panel"><p id="empty-selection">Deine Auswahl ist noch leer. Bei den Themen kannst du deine Favoriten auswählen.</p><ul class="access-list" id="selected-list"></ul></div><p><a id="zurueck" class="btn primary" href="#themen">Themen entdecken</a></p></div></section>
+<section data-view="idee" hidden><div class="narrow"><div class="page-head"><h1 tabindex="-1">Eine Idee ausprobieren</h1><p>Wie würde dein Vorschlag im Kompass aussehen? Die Vorschau erscheint nur auf deinem Gerät.</p></div>
+<form id="idea-form" class="panel stack"><label>Titel<input name="title" minlength="3" maxlength="80" required></label><label>Kurze Beschreibung<textarea name="description" rows="4" minlength="10" maxlength="600" required></textarea></label>
+<label>Themenbereich<select name="category" required><option value="">Bitte auswählen</option><option>Wege &amp; Verkehr</option><option>Miteinander</option><option>Natur &amp; Umwelt</option><option>Freizeit &amp; Kultur</option></select></label><button class="btn primary">Vorschau anzeigen</button></form>
+<article id="idea-preview" tabindex="-1" class="panel" hidden><small id="idea-category"></small><h2 id="idea-title"></h2><p id="idea-description" class="description"></p><small>Lokaler Entwurf</small></article></div></section>
+<p id="status" class="notice toast" role="status" hidden></p></main><footer><div class="wrap foot"><span><strong>RoetgesKompass</strong> · Rötgesbüttel</span><span>Vorschau mit simulierten Abstimmungen</span></div></footer><script>'use strict';
+const byId = id => document.getElementById(id);
+const cards = [...document.querySelectorAll('#themenliste .card')];
+const selected = new Set();
+const storageKey = 'roetgeskompass-demo-v1';
+try {
+  const values = JSON.parse(sessionStorage.getItem(storageKey) || '[]');
+  if (Array.isArray(values)) {
+    for (const id of values.slice(0, 5)) {
+      if (cards.some(card => card.id === id)) selected.add(id);
+    }
+  }
+} catch { /* The demo also works with session storage disabled. */ }
+
+function updateSelection() {
+  byId('counter').textContent = selected.size + '/5';
+  byId('empty-selection').hidden = selected.size > 0;
+  const list = byId('selected-list');
+  list.replaceChildren();
+  for (const card of cards) {
+    const active = selected.has(card.id);
+    card.classList.toggle('chosen', active);
+    const button = card.querySelector('button');
+    button.setAttribute('aria-pressed', String(active));
+    button.textContent = active ? '✓ Aus meiner Auswahl entfernen' : '+ Thema auswählen';
+    if (active) {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + card.id;
+      link.textContent = card.querySelector('h3').textContent;
+      const remove = document.createElement('button');
+      remove.className = 'btn outline compact';
+      remove.textContent = 'Entfernen';
+      remove.setAttribute('aria-label', link.textContent + ' entfernen');
+      remove.addEventListener('click', () => {
+        toggleChoice(card);
+        (list.querySelector('button') || byId('zurueck')).focus();
+      });
+      row.append(link, remove);
+      list.append(row);
+    }
+  }
+  try { sessionStorage.setItem(storageKey, JSON.stringify([...selected])); } catch {}
+}
+function toggleChoice(card) {
+  const title = card.querySelector('h3').textContent;
+  let message;
+  if (selected.has(card.id)) {
+    selected.delete(card.id);
+    message = 'Entfernt: ' + title;
+  } else if (selected.size < 5) {
+    selected.add(card.id);
+    message = 'Ausgewählt: ' + title;
+  } else {
+    message = 'Deine fünf Plätze sind belegt. Entferne zuerst ein Thema aus deiner Auswahl.';
+  }
+  updateSelection();
+  const status = byId('status');
+  status.textContent = message;
+  status.hidden = false;
+}
+
+function filterTopics() {
+  const q = byId('search').value.trim().toLocaleLowerCase('de');
+  const category = byId('category').value;
+  for (const card of cards) {
+    card.hidden = (category && card.dataset.category !== category) ||
+      !card.textContent.toLocaleLowerCase('de').includes(q);
+  }
+  const visible = cards.filter(card => !card.hidden).length;
+  byId('topic-count').textContent = visible === cards.length ? cards.length + ' freigegebene Ideen aus der Proberunde' : visible + ' von ' + cards.length + ' Themen';
+  byId('empty-search').hidden = visible > 0;
+}
+
+function showGroup() {
+  const age = byId('age').value;
+  for (const group of document.querySelectorAll('[data-result]')) group.hidden = group.dataset.result !== age;
+}
+function route() {
+  const id = location.hash.slice(1);
+  const target = cards.find(card => card.id === id);
+  const view = ['stimmungsbild', 'auswahl', 'idee'].includes(id) ? id : 'themen';
+  for (const section of document.querySelectorAll('[data-view]')) section.hidden = section.dataset.view !== view;
+  for (const link of document.querySelectorAll('[data-nav]')) {
+    if (link.dataset.nav === view) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  byId('status').hidden = true;
+  if (target) {
+    byId('search').value = ''; byId('category').value = '';
+    filterTopics();
+    target.focus({preventScroll: true});
+    target.scrollIntoView({block: 'center'});
+  } else {
+    window.scrollTo(0, 0);
+    if (id) document.querySelector('[data-view]:not([hidden]) h1').focus({preventScroll: true});
+  }
+}
+
+byId('search').addEventListener('input', filterTopics);
+byId('category').addEventListener('change', filterTopics);
+byId('age').addEventListener('change', showGroup);
+for (const card of cards) card.querySelector('button').addEventListener('click', () => toggleChoice(card));
+byId('idea-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const values = new FormData(form);
+  const result = byId('idea-preview');
+  result.hidden = false;
+  byId('idea-title').textContent = values.get('title').trim();
+  byId('idea-description').textContent = values.get('description').trim();
+  byId('idea-category').textContent = values.get('category');
+  result.focus();
+});
+window.addEventListener('hashchange', route);
+const ageParam = new URLSearchParams(location.search).get('alter');
+if ([...byId('age').options].some(o => o.value === ageParam)) byId('age').value = ageParam;
+updateSelection(); showGroup(); route();
+</script></body></html>
